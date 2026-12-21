@@ -51,10 +51,21 @@ select {
 
 .topo a {
   display: block;
+  color: #fff;
+  font-size: 1.125rem;
+  text-decoration: none;
 }
 
 .topo img {
   display: block;
+}
+
+.faixa-demonstracao {
+  padding: 10px 16px;
+  background: #fdf4e6;
+  color: var(--texto-forte);
+  font-size: 0.9375rem;
+  text-align: center;
 }
 
 .topo :focus-visible {

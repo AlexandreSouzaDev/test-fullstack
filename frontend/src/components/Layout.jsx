@@ -1,14 +1,10 @@
-import { Link, Outlet } from 'react-router';
-import logo from '../assets/logo-uol.png';
+import { Outlet } from 'react-router';
+import { Topo } from './Topo.jsx';
 
 export function Layout() {
   return (
     <>
-      <header className="topo">
-        <Link to="/">
-          <img src={logo} width="84" height="30" alt="UOL, página inicial" />
-        </Link>
-      </header>
+      <Topo />
       <main className="conteudo">
         <h1 className="titulo-painel">
           <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">

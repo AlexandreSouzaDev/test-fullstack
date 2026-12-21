@@ -46,6 +46,10 @@ Após concluir o desafio, crie um pull request neste repositório com duas pasta
 
 API em Node.js com Express e SQLite, e interface em React com Vite.
 
+Demonstração: https://alexandresouzadev.github.io/test-fullstack/
+
+O GitHub Pages só hospeda arquivos estáticos, então a demonstração não usa a API: os dados ficam no navegador de quem acessa. Ela também não leva a marca do layout, por ser uma página pública. Para ver o projeto completo, rode as duas partes como explicado abaixo.
+
 ## Como rodar
 
 Precisa do Node.js 22.22 ou mais novo.
@@ -122,7 +126,7 @@ backend/src
   database/    conexão, tabela e dados de exemplo
   app.js       monta o Express e trata os erros
 frontend/src
-  api/         chamadas ao backend
+  api/         chamadas ao backend e modo demonstração
   clientes/    regras e formatação, sem React
   components/  formulário, campos e item da lista
   hooks/       busca de dados

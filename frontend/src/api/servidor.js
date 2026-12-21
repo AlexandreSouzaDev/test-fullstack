@@ -1,13 +1,7 @@
+import { ErroDaApi } from './erro.js';
+
 const URL_BASE = '/api/clientes';
 const SEM_CONEXAO = 'Não foi possível falar com o servidor. Tente novamente em instantes.';
-
-export class ErroDaApi extends Error {
-  constructor(mensagem, { status, campos = {} } = {}) {
-    super(mensagem);
-    this.status = status;
-    this.campos = campos;
-  }
-}
 
 async function requisitar(caminho, opcoes) {
   let resposta;

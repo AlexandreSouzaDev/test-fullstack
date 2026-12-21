@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { atualizarCliente, buscarCliente } from '../api/clientes.js';
+import { atualizarCliente, buscarCliente } from '../api/index.js';
 import { FalhaAoCarregar } from '../components/FalhaAoCarregar.jsx';
 import { FormularioDeCliente } from '../components/FormularioDeCliente.jsx';
 import { TituloDaPagina } from '../components/TituloDaPagina.jsx';

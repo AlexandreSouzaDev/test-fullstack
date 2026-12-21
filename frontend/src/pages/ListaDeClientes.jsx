@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { listarClientes } from '../api/clientes.js';
+import { listarClientes } from '../api/index.js';
 import { FalhaAoCarregar } from '../components/FalhaAoCarregar.jsx';
 import { ItemDeCliente } from '../components/ItemDeCliente.jsx';
 import { TituloDaPagina } from '../components/TituloDaPagina.jsx';

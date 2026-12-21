@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router';
-import { criarCliente } from '../api/clientes.js';
+import { criarCliente } from '../api/index.js';
 import { FormularioDeCliente } from '../components/FormularioDeCliente.jsx';
 import { TituloDaPagina } from '../components/TituloDaPagina.jsx';
 
