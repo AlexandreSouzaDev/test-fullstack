@@ -1,0 +1,347 @@
+:root {
+  --laranja: #e19933;
+  --laranja-escuro: #c97f17;
+  --texto-forte: #303030;
+  --texto: #484b50;
+  --texto-suave: #666;
+  --linha: #e8e8e8;
+  --borda-campo: #868c90;
+  --erro: #b3261e;
+  --sucesso: #1e6b34;
+
+  color: var(--texto);
+  background: #fff;
+  font-family: Lato, system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--texto-forte);
+  outline-offset: 2px;
+}
+
+/* Estrutura */
+
+.topo {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  background: #333;
+}
+
+.topo a {
+  display: block;
+}
+
+.topo img {
+  display: block;
+}
+
+.topo :focus-visible {
+  outline-color: #fff;
+}
+
+.conteudo {
+  width: min(100% - 2rem, 1060px);
+  margin: 0 auto;
+  padding: 88px 0 64px;
+}
+
+.titulo-painel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--linha);
+  color: var(--texto-forte);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.titulo-painel svg {
+  flex: none;
+  fill: none;
+  stroke: #000;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.titulo-pagina {
+  font-size: 1.1875rem;
+  font-weight: 400;
+}
+
+/* Recebe foco só por código, para o leitor de tela; não é um controle. */
+.titulo-pagina:focus {
+  outline: none;
+}
+
+.descricao {
+  margin-top: 10px;
+  color: var(--texto-suave);
+  font-weight: 300;
+}
+
+/* Botões */
+
+.botao {
+  display: inline-grid;
+  place-items: center;
+  min-width: 130px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--laranja);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--laranja);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.botao:hover,
+.botao-cheio {
+  background: var(--laranja);
+  color: #fff;
+}
+
+.botao-cheio:hover {
+  border-color: var(--laranja-escuro);
+  background: var(--laranja-escuro);
+}
+
+.botao-menor {
+  min-width: 114px;
+  min-height: 36px;
+  font-size: 0.9375rem;
+}
+
+.botao[aria-disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Avisos */
+
+.aviso {
+  padding: 12px 16px;
+  border-left: 4px solid;
+  border-radius: 4px;
+}
+
+.aviso .botao {
+  margin-top: 12px;
+}
+
+.aviso-erro {
+  background: #fdf0ef;
+  color: var(--erro);
+}
+
+.aviso-sucesso {
+  background: #eef7f0;
+  color: var(--sucesso);
+}
+
+/* Listagem */
+
+.cabecalho-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 36px;
+  margin-bottom: 28px;
+}
+
+.cabecalho-lista ~ .aviso {
+  margin-bottom: 24px;
+}
+
+.lista {
+  display: grid;
+  gap: 26px;
+  padding: 0;
+  margin-bottom: 28px;
+  list-style: none;
+}
+
+.cliente {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 82px;
+  padding: 16px 36px 16px 32px;
+  border: 1px solid var(--linha);
+}
+
+.cliente-dados {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cliente-dados strong {
+  font-weight: 400;
+}
+
+.cliente-dados span,
+.status {
+  color: var(--texto-suave);
+  font-weight: 300;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d7d7d7;
+}
+
+.status[data-status='ativo']::before {
+  background: #48b961;
+}
+
+.status[data-status='inativo']::before {
+  background: #dc333a;
+}
+
+.status[data-status='aguardando_ativacao']::before {
+  background: #d7a10b;
+}
+
+/* Formulário */
+
+.formulario {
+  display: grid;
+  gap: 18px;
+  max-width: 340px;
+  margin-top: 28px;
+}
+
+.campo-caixa {
+  position: relative;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--texto-forte);
+}
+
+.campo select {
+  appearance: none;
+  padding-right: 44px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 16px center / 20px;
+}
+
+/* O rótulo fica dentro do campo vazio, como no layout, e sobe para a borda quando há foco ou valor. */
+.campo label {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  padding: 0 4px;
+  background: #fff;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  transform: translateY(-50%);
+  transition: top 0.12s, font-size 0.12s;
+  pointer-events: none;
+}
+
+.campo input:placeholder-shown:not(:focus) + label,
+.campo select[data-vazio]:not(:focus) + label {
+  top: 50%;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.campo [aria-invalid] {
+  border-color: var(--erro);
+  box-shadow: inset 0 0 0 1px var(--erro);
+}
+
+.campo [aria-invalid] + label {
+  color: var(--erro);
+}
+
+.campo-erro {
+  margin-top: 6px;
+  color: var(--erro);
+  font-size: 0.875rem;
+}
+
+.formulario-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .conteudo {
+    padding-top: 40px;
+  }
+
+  .cabecalho-lista {
+    padding-right: 0;
+  }
+
+  .lista {
+    gap: 16px;
+  }
+
+  .cliente {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .formulario {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
